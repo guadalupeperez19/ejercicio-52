@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 52 - Lista de Tareas CRUD</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; }
+        input, button { padding: 8px 12px; }
+        li { margin-top: 8px; }
+        li button { margin-left: 10px; padding: 4px 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Lista de Tareas</h1>
+    <input type="text" id="inputTarea" placeholder="Nueva tarea...">
+    <button id="btnAgregar">Agregar</button>
+    <ul id="listaTareas"></ul>
+
+    <script>
+        let tareas = [];
+        let siguienteId = 1;
+
+        const inputTarea = document.getElementById("inputTarea");
+        const btnAgregar = document.getElementById("btnAgregar");
+        const listaTareas = document.getElementById("listaTareas");
+
+        function eliminarTarea(id) {
+            tareas = tareas.filter((tarea) => tarea.id !== id);
+            renderizarTareas();
+        }
+
+        function renderizarTareas() {
+            listaTareas.innerHTML = "";
+            tareas.forEach((tarea) => {
+                const li = document.createElement("li");
+                li.textContent = tarea.texto;
+
+                const btnEliminar = document.createElement("button");
+                btnEliminar.textContent = "Eliminar";
+                btnEliminar.addEventListener("click", () => eliminarTarea(tarea.id));
+
+                li.appendChild(btnEliminar);
+                listaTareas.appendChild(li);
+            });
+        }
+
+        btnAgregar.addEventListener("click", () => {
+            const textoLimpio = inputTarea.value.trim();
+            if (!textoLimpio) return;
+
+            tareas = [...tareas, { id: siguienteId++, texto: textoLimpio }];
+            inputTarea.value = "";
+            renderizarTareas();
+        });
+    </script>
+</body>
+</html>
